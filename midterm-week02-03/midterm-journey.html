@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giữa kỳ — Week 02 + Week 03 | Python Journey</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --good-bg: #d1fae5;
+      --good-ink: #065f46;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --accent: #7c3aed;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --good-bg: rgba(16, 185, 129, 0.18);
+      --good-ink: #6ee7b7;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-ink: #fcd34d;
+      --code-bg: #020617;
+      --code-ink: #e2e8f0;
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+      --accent: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.1), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.1), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 18px 80px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .brand {
+      font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+    }
+    .btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.875rem; cursor: pointer;
+      font-weight: 600; transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); color: white; border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: white; }
+
+    .hero {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .hero .sub { color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .badge.purple { background: rgba(124, 58, 237, 0.12); color: var(--accent); }
+    .badge.green { background: var(--good-bg); color: var(--good-ink); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 22px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 1.2rem; display: flex; align-items: center; gap: 10px;
+    }
+    .card h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px; background: var(--primary-soft);
+      color: var(--primary); font-size: 0.85rem; font-weight: 700;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+    .outcome {
+      background: var(--surface-soft); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.92rem;
+    }
+    .outcome strong { display: block; margin-bottom: 4px; }
+
+    details {
+      border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px;
+      background: var(--surface-soft); overflow: hidden;
+    }
+    details summary {
+      padding: 12px 16px; cursor: pointer; font-weight: 600; list-style: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::before {
+      content: "▸"; color: var(--primary); transition: transform 0.15s;
+    }
+    details[open] summary::before { transform: rotate(90deg); }
+    details .body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+    details .body pre, details .body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre {
+      background: var(--code-bg); color: var(--code-ink); padding: 14px 16px;
+      border-radius: 10px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5;
+    }
+    code {
+      background: var(--surface-soft); padding: 2px 6px; border-radius: 5px;
+      font-size: 0.88em; border: 1px solid var(--line);
+    }
+    pre code { background: transparent; border: none; padding: 0; }
+
+    .todo {
+      background: var(--warn-bg); color: var(--warn-ink);
+      border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin: 10px 0;
+    }
+    .tip {
+      background: var(--good-bg); color: var(--good-ink);
+      border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; margin: 10px 0;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+    th { background: var(--surface-soft); font-weight: 600; }
+
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px;
+    }
+    .nav a {
+      text-decoration: none; color: var(--primary); font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; background: var(--primary-soft);
+      font-size: 0.85rem;
+    }
+    .nav a:hover { background: var(--primary); color: white; }
+
+    footer {
+      margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Python Journey · Giữa kỳ
+      </div>
+      <div>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">Dark / Light</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Giữa kỳ — Week 02 + Week 03</h1>
+      <p class="sub">Biến · Kiểu dữ liệu · Input/Output + Câu lệnh điều kiện · Boolean · Validation</p>
+      <div class="badges">
+        <span class="badge">⏱ 90–120 phút</span>
+        <span class="badge purple">Week 02 + Week 03</span>
+        <span class="badge green">Tự luyện / Đề mẫu</span>
+      </div>
+    </section>
+
+    <div class="nav">
+      <a href="#outcomes">Mục tiêu</a>
+      <a href="#notes">Tóm tắt kiến thức</a>
+      <a href="#exercises">4 Bài tập</a>
+      <a href="#mini">Mini-project</a>
+      <a href="#rubric">Tiêu chí chấm</a>
+    </div>
+
+    <!-- Outcomes -->
+    <section class="card" id="outcomes">
+      <h2><span class="num">1</span> Mục tiêu kiểm tra</h2>
+      <div class="grid2">
+        <div class="outcome">
+          <strong>Từ Week 02</strong>
+          • Khai báo biến <code>snake_case</code><br>
+          • Phân biệt <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code><br>
+          • <code>input()</code> luôn trả <code>str</code> → chuyển kiểu có chủ đích<br>
+          • f-string tạo output rõ ràng<br>
+          • Xử lý input không hợp lệ
+        </div>
+        <div class="outcome">
+          <strong>Từ Week 03</strong>
+          • <code>if / elif / else</code> đúng thứ tự ưu tiên<br>
+          • Kết hợp <code>and</code>, <code>or</code>, <code>not</code><br>
+          • Guard-style validation (kiểm sớm)<br>
+          • Tránh nested sâu không cần thiết
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="card" id="notes">
+      <h2><span class="num">2</span> Tóm tắt kiến thức cần nhớ</h2>
+
+      <h3>Biến & Kiểu dữ liệu</h3>
+<pre><code># 4 kiểu cơ bản
+ten = "An"          # str
+tuoi = 20           # int
+diem = 8.5          # float
+dang_hoc = True     # bool
+
+print(type(ten))    # &lt;class 'str'&gt;
+
+# input() luôn trả về str
+tuoi_text = input("Nhập tuổi: ")
+tuoi = int(tuoi_text)              # phải chuyển kiểu
+
+# f-string
+print(f"Xin chào {ten}, bạn {tuoi} tuổi.")
+</code></pre>
+
+      <h3>Câu lệnh điều kiện + Guard</h3>
+<pre><code>tuoi_text = input("Tuổi: ").strip()
+
+if not tuoi_text.isdigit():
+    print("Tuổi phải là số nguyên dương")
+else:
+    tuoi = int(tuoi_text)
+    if tuoi &lt; 0 or tuoi &gt; 120:
+        print("Tuổi không hợp lệ")
+    else:
+        # xử lý bình thường
+        if tuoi &lt; 13:
+            print("Thiếu nhi")
+        elif tuoi &lt;= 17:
+            print("Thiếu niên")
+        else:
+            print("Người lớn")
+</code></pre>
+
+      <div class="tip">
+        <strong>Mẹo làm bài:</strong> Luôn <code>.strip()</code> → kiểm tra rỗng / không phải số <strong>trước</strong> khi <code>int()</code>/<code>float()</code> → viết if/elif từ chặt → lỏng → test 3 nhóm case (normal – boundary – invalid).
+      </div>
+    </section>
+
+    <!-- Exercises -->
+    <section class="card" id="exercises">
+      <h2><span class="num">3</span> 4 Bài tập chính</h2>
+      <p style="color:var(--muted);margin-top:0">Làm lần lượt. Chỉ mở lời giải sau khi đã tự thử.</p>
+
+      <details open>
+        <summary>Bài 01 — Thẻ thông tin cá nhân</summary>
+        <div class="body">
+          <p><strong>Mục tiêu:</strong> input + validate + f-string + xếp loại đơn giản</p>
+          <ul>
+            <li>Nhập tên, tuổi, điểm TB</li>
+            <li>Validate: tuổi 0–120, điểm 0–10, phải là số</li>
+            <li>Xếp loại: ≥8 Giỏi · ≥6.5 Khá · ≥5 TB · &lt;5 Yếu</li>
+            <li>In thẻ đẹp bằng f-string</li>
+          </ul>
+          <div class="todo">File: <code>exercises/ex01_profile_card.py</code></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bài 02 — Xếp loại + Tính học phí</summary>
+        <div class="body">
+          <p><strong>Mục tiêu:</strong> if/elif + and/or + tính toán sau validate</p>
+          <ul>
+            <li>Nhập điểm (0–10) và số tín chỉ (1–30)</li>
+            <li>Xếp loại chi tiết (Xuất sắc / Giỏi / Khá / TB / Yếu)</li>
+            <li>Học phí = tín chỉ × 500.000</li>
+            <li>Xuất sắc hoặc Giỏi → giảm 20% · Yếu → phụ thu 10%</li>
+          </ul>
+          <div class="todo">File: <code>exercises/ex02_grade_and_fee.py</code></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bài 03 — Hệ thống bán vé</summary>
+        <div class="body">
+          <p><strong>Mục tiêu:</strong> Guard chặt + bảng giá theo tuổi + loại vé</p>
+          <ul>
+            <li>Nhập tên, tuổi, loại vé (<code>thuong</code> / <code>vip</code> / <code>sinh_vien</code>)</li>
+            <li>Tuổi &lt; 6 → miễn phí</li>
+            <li>Các nhóm tuổi 6–17 / 18–59 / ≥60 có giá khác nhau theo loại vé</li>
+            <li>Từ chối loại vé không hợp lệ</li>
+          </ul>
+          <div class="todo">File: <code>exercises/ex03_ticket_system.py</code></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bài 04 — Năm nhuận + Tính tuổi</summary>
+        <div class="body">
+          <p><strong>Mục tiêu:</strong> Logic năm nhuận + phân nhóm tuổi</p>
+          <ul>
+            <li>Nhập năm sinh (1900–2025)</li>
+            <li>Kiểm tra năm nhuận (chia 4, không chia 100 trừ khi chia 400)</li>
+            <li>Tính tuổi (năm hiện tại 2026)</li>
+            <li>Phân nhóm: Thiếu nhi / Thiếu niên / Người lớn / Người cao tuổi</li>
+            <li>Bonus: nếu năm nhuận và tuổi chia hết cho 4 → in thêm thông báo</li>
+          </ul>
+          <div class="todo">File: <code>exercises/ex04_leap_and_age.py</code></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Mini-project -->
+    <section class="card" id="mini">
+      <h2><span class="num">4</span> Mini-project — Hệ thống đăng ký khóa học</h2>
+      <p>Đây là phần <strong>quan trọng nhất</strong> (4 điểm). Kết hợp toàn bộ kỹ năng Week 02 + 03.</p>
+
+      <h3>Yêu cầu</h3>
+      <ol>
+        <li>Nhập: Họ tên · Tuổi · Điểm đầu vào (0–10) · Có kinh nghiệm? (<code>co</code>/<code>khong</code>)</li>
+        <li><strong>Validate chặt:</strong>
+          <ul>
+            <li>Tên không rỗng</li>
+            <li>Tuổi số nguyên 10–60</li>
+            <li>Điểm số thực 0–10</li>
+            <li>Kinh nghiệm chỉ nhận <code>co</code> hoặc <code>khong</code></li>
+          </ul>
+        </li>
+        <li><strong>Quy tắc quyết định:</strong>
+          <ul>
+            <li>Tuổi &lt; 15 → <strong>Từ chối</strong></li>
+            <li>Điểm &lt; 4.0 → <strong>Từ chối</strong></li>
+            <li>Điểm ≥ 8.0 <strong>và</strong> có kinh nghiệm → Nhóm <strong>Advanced</strong></li>
+            <li>Điểm ≥ 6.5 → Nhóm <strong>Intermediate</strong></li>
+            <li>Còn lại → Nhóm <strong>Beginner</strong></li>
+          </ul>
+        </li>
+        <li>In phiếu đăng ký đẹp bằng f-string</li>
+      </ol>
+
+      <div class="todo">File starter: <code>mini-project/starter.py</code></div>
+
+      <h3>Case cần test</h3>
+      <table>
+        <thead>
+          <tr><th>Tuổi</th><th>Điểm</th><th>Kinh nghiệm</th><th>Kỳ vọng</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>14</td><td>9.0</td><td>co</td><td>Từ chối (tuổi &lt; 15)</td></tr>
+          <tr><td>20</td><td>3.5</td><td>khong</td><td>Từ chối (điểm thấp)</td></tr>
+          <tr><td>25</td><td>8.5</td><td>co</td><td>ĐƯỢC NHẬN · Advanced</td></tr>
+          <tr><td>19</td><td>7.0</td><td>khong</td><td>ĐƯỢC NHẬN · Intermediate</td></tr>
+          <tr><td>22</td><td>5.0</td><td>co</td><td>ĐƯỢC NHẬN · Beginner</td></tr>
+          <tr><td>abc</td><td>—</td><td>—</td><td>Từ chối (input sai)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Rubric -->
+    <section class="card" id="rubric">
+      <h2><span class="num">5</span> Tiêu chí đánh giá gợi ý (thang 10)</h2>
+      <table>
+        <thead>
+          <tr><th>Phần</th><th>Điểm</th><th>Nội dung chính</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Exercises (4 bài)</td><td>5.0</td><td>Đúng logic, đúng kiểu, có validation cơ bản</td></tr>
+          <tr><td>Mini-project</td><td>4.0</td><td>Guard validation + if/elif rõ + f-string đẹp</td></tr>
+          <tr><td>Code style</td><td>1.0</td><td>snake_case, code sạch, comment hợp lý</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:0">
+        Đây là đề tự luyện / đề giữa kỳ mẫu. Điểm chính thức do giảng viên quyết định.
+      </p>
+    </section>
+
+    <footer>
+      Python Journey · Giữa kỳ Week 02 + Week 03 · Tự luyện<br>
+      Mở file này bằng trình duyệt bất kỳ (Chrome, Edge, Firefox…)
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? '' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('midterm-theme', next);
+    }
+    // restore theme
+    const saved = localStorage.getItem('midterm-theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  </script>
+</body>
+</html>
